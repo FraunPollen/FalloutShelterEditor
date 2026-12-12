@@ -20,6 +20,7 @@ import { PETS } from "./data/pets";
 import {
   CharacterTypes,
   DEFAULT_HANDY_HEALTH,
+  Gender,
   LunchBoxTypes,
 } from "./data/gameConstants";
 import {
@@ -81,6 +82,7 @@ export default function App() {
   const [minDwellerRadiation, setMinDwellerRadiation] = useState(0);
 
   const [pregnantDwellers, setPregnantDwellers] = useState(0);
+  const [femaleDwellers, setFemaleDwellers] = useState(0);
   const [exploringDwellers, setExploringDwellers] = useState(0);
   const [questingDwellers, setQuestingDwellers] = useState(0);
 
@@ -131,7 +133,7 @@ export default function App() {
           .filter((a) => a.characterType === CharacterTypes.HANDY)
           .map((d) => d.health) ?? 0),
       );
-      const maxMrHandyHealth = Math.min(
+      const maxMrHandyHealth = Math.max(
         ...(data.dwellers.actors
           .filter((a) => a.characterType === CharacterTypes.HANDY)
           .map((d) => d.health) ?? 0),
@@ -160,11 +162,14 @@ export default function App() {
         mrHandyBoxCount: countBoxType(data, LunchBoxTypes.HANDY),
         petCrateCount: countBoxType(data, LunchBoxTypes.PET),
         lootCrateCount: countBoxType(data, LunchBoxTypes.LOOT),
-        pregnantCount: data.dwellers.dwellers.map((d) => d.pregnant == true)
+        pregnantCount: data.dwellers.dwellers.filter((d) => d.pregnant == true)
           .length,
       };
 
       setPregnantDwellers(newConfig.pregnantCount);
+      setFemaleDwellers(
+        data.dwellers.dwellers.filter((d) => d.gender === Gender.FEMALE).length,
+      );
 
       setMaxDwellerHappiness(maxDwellerHappiness);
       setMaxDwellerRadiation(maxDwellerRadLevel);
@@ -448,8 +453,12 @@ export default function App() {
                       {getOutfitStats(BEST_OUTFITS.luk)}
                     </li>
                     <li>
-                      Explore: {BEST_OUTFITS.explore.name}&nbsp;
+                      Exploration: {BEST_OUTFITS.explore.name}&nbsp;
                       {getOutfitStats(BEST_OUTFITS.explore)}
+                    </li>
+                    <li>
+                      Vault Defense: {BEST_OUTFITS.defense.name}&nbsp;
+                      {getOutfitStats(BEST_OUTFITS.defense)}
                     </li>
                   </ul>
                 }
@@ -458,6 +467,7 @@ export default function App() {
 
             <section>
               <h2>Family</h2>
+              <p className="section-note">Female dwellers: {femaleDwellers}</p>
               <p className="section-note">
                 Pregnant dwellers: {pregnantDwellers}
               </p>

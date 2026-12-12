@@ -1,6 +1,6 @@
 import type { EditorConfig } from "../types/config";
 import type { DwellerRecord, SaveData } from "../types/save";
-import { ROOM_STAT_MAP } from "../data/gameConstants";
+import { Gender, ROOM_STAT_MAP } from "../data/gameConstants";
 import { BEST_OUTFITS, BEST_WEAPONS, POWER_ARMORS } from "../data/itemCatalog";
 
 /**
@@ -9,6 +9,8 @@ import { BEST_OUTFITS, BEST_WEAPONS, POWER_ARMORS } from "../data/itemCatalog";
  * the original saveEditor.js's single forEach loop.
  */
 export function modifyDwellers(data: SaveData, config: EditorConfig): void {
+  setPregnantDwellers(data, config);
+
   for (const dweller of data.dwellers.dwellers) {
     const isExploring = data.vault.wasteland?.teams.some((t) =>
       t.dwellers.includes(dweller.serializeId),
@@ -43,6 +45,11 @@ export function modifyDwellers(data: SaveData, config: EditorConfig): void {
       }
     }
     if (config.equipBestArmor) equipBestArmor(data, dweller);
+
+    if (config.setAllPregnanciesReady && dweller.pregnant) {
+      dweller.babyReady = true;
+    }
+
     if (config.abortPregnancies) {
       dweller.pregnant = false;
       dweller.babyReady = false;
@@ -96,7 +103,7 @@ function equipBestArmor(data: SaveData, dweller: DwellerRecord): void {
           (a) => a.name === dweller.equipedOutfit.id,
         ) !== undefined
       ) {
-        dweller.equipedOutfit.id = BEST_OUTFITS.explore.name;
+        dweller.equipedOutfit.id = BEST_OUTFITS.defense.name;
       }
       return;
     }
@@ -108,6 +115,28 @@ function equipBestArmor(data: SaveData, dweller: DwellerRecord): void {
       ) !== undefined
     ) {
       dweller.equipedOutfit.id = BEST_OUTFITS.explore.name;
+    }
+  }
+}
+
+function setPregnantDwellers(data: SaveData, config: EditorConfig): void {
+  if (!config.setPregnantCount) return;
+
+  const candidates = data.dwellers.dwellers.filter(
+    (d) => d.gender === Gender.FEMALE && !d.pregnant,
+  );
+
+  const alreadyPregnant = data.dwellers.dwellers.filter((d) => d.pregnant);
+
+  const diff = candidates.length - alreadyPregnant.length;
+  if (diff > 0) {
+    for (const dweller of candidates.slice(0, diff)) {
+      dweller.pregnant = true;
+    }
+  } else {
+    for (const dweller of alreadyPregnant.slice(0, diff * -1)) {
+      dweller.pregnant = false;
+      dweller.babyReady = false;
     }
   }
 }

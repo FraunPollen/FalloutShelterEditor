@@ -49,7 +49,7 @@ export const getOutfitStats = (outfit?: OutfitStat): string => {
 };
 
 export type Special =
-  "str" | "per" | "end" | "cha" | "int" | "agi" | "luk" | "explore";
+  "str" | "per" | "end" | "cha" | "int" | "agi" | "luk" | "explore" | "defense";
 const JUNK_IDS = [
   "AlarmClock",
   "BaseballGlove",
@@ -102,12 +102,12 @@ const WEAPONS: WeaponStat[] = [
 ];
 
 export const POWER_ARMORS = {
-  MK: { name: "PowerArmor_MkVI", str: 5, per: 1, end: 1 },
-  T45: { name: "PowerArmor_T45f", str: 2, per: 5 },
-  T60: { name: "PowerArmor_T60f", str: 1, per: 1, end: 5 },
-  Scarred: { name: "ScarredPowerArmor", str: 4, per: 2, end: 4, cha: 2 },
-  Enclave: { name: "EnclavePowerArmor", str: 6, end: 6, int: 2 },
-  War: { name: "Horseman_WarArmor", str: 4, per: 4, end: 4, cha: 4 }, // quest reward
+  MK: { name: "PowerArmor_MkVI", str: 5, per: 1, end: 1 } as OutfitStat,
+  T45: { name: "PowerArmor_T45f", str: 2, per: 5 } as OutfitStat,
+  T60: { name: "PowerArmor_T60f", str: 1, per: 1, end: 5 } as OutfitStat,
+  Scarred: { name: "ScarredPowerArmor", str: 4, per: 2, end: 4, cha: 2 } as OutfitStat,
+  Enclave: { name: "EnclavePowerArmor", str: 6, end: 6, int: 2 } as OutfitStat,
+  War: { name: "Horseman_WarArmor", str: 4, per: 4, end: 4, cha: 4 } as OutfitStat, // quest reward
 };
 
 export const BEST_OUTFITS: Record<Special, OutfitStat> = {
@@ -118,7 +118,8 @@ export const BEST_OUTFITS: Record<Special, OutfitStat> = {
   int: { name: "LabCoat_Expert", int: 7 },
   agi: { name: "HandymanJumpsuit_Expert", agi: 7 },
   luk: { name: "FormalWear_Lucky", luk: 7 },
-  explore: POWER_ARMORS.War,
+  explore: { name: "HandymanJumpsuit_Expert", agi: 7 }, // best DPS
+  defense: POWER_ARMORS.War,
 };
 
 const OUTFITS: OutfitStat[] = [

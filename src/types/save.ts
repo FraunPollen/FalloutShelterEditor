@@ -7,6 +7,8 @@
  * need to read/write a new part of the save; leave the rest alone.
  */
 
+import { Gender } from "../data/gameConstants";
+
 export interface Stat {
   value: number;
   mod: number;
@@ -35,6 +37,7 @@ export interface DwellerRecord {
     needLvUp: boolean;
     [key: string]: unknown;
   };
+  gender: Gender;
   stats: { stats: Stat[] };
   equipedWeapon: { id: string; type: string };
   equipedOutfit: { id: string; type: string };

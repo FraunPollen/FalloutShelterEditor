@@ -224,4 +224,15 @@ export const PETS: Record<string, PetItem> = {
       bonusValue: 30,
     },
   },
+  CriticalHitDmg: {
+    "id": "MiniDeathclaw",
+    "type": "Pet",
+    "hasBeenAssigned": false,
+    "hasRandonWeaponBeenAssigned": false,
+    "extraData": {
+      "uniqueName": "Lil' Claw",
+      "bonus": "CriticalHitDamageMultiplier",
+      "bonusValue": 200
+    }
+  }
 };
